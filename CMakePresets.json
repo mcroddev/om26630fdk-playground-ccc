@@ -1,0 +1,81 @@
+{
+	"version": 3,
+
+	"cmakeMinimumRequired": {
+		"major": 3,
+		"minor": 22,
+		"patch": 1
+	},
+
+	"configurePresets": [
+		{
+			"name": "base",
+			"description": "Base configuration",
+			"hidden": true,
+			"generator": "Ninja",
+			"cacheVariables": {
+				"CMAKE_EXPORT_COMPILE_COMMANDS": {
+					"type": "BOOL",
+					"value": "ON"
+				}
+			}
+		},
+		{
+			"name": "cfg-dbg",
+			"description": "Configure in Debug mode",
+			"hidden": true,
+			"inherits": "base",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": {
+					"type": "STRING",
+					"value": "Debug"
+				},
+
+				"OM26630FDK_CCC_ENABLE_SANITIZERS": {
+					"type": "BOOL",
+					"value": "ON"
+				}
+			}
+		},
+		{
+			"name": "cfg-rel",
+			"description": "Configure in Release mode",
+			"hidden": true,
+			"inherits": "base",
+			"cacheVariables": {
+				"CMAKE_BUILD_TYPE": {
+					"type": "STRING",
+					"value": "Release"
+				}
+			}
+		},
+		{
+			"name": "gcc",
+			"description": "Use gcc as the compiler",
+			"hidden": true,
+			"cacheVariables": {
+				"CMAKE_C_COMPILER": {
+					"type": "STRING",
+					"value": "gcc"
+				},
+
+				"CMAKE_CXX_COMPILER": {
+					"type": "string",
+					"value": "g++"
+				}
+			}
+		},
+		{
+			"name": "cfg-dbg-gcc",
+			"displayName": "Configure the Command & Control Center using gcc for Debug mode",
+			"binaryDir": "${sourceDir}/build-dbg-gcc",
+			"inherits": ["cfg-dbg", "gcc"]
+		},
+		{
+			"name": "cfg-rel-gcc",
+			"displayName": "Configure the Command & Control Center using gcc for Release mode",
+			"binaryDir": "${sourceDir}/build-rel-gcc",
+			"inherits": ["cfg-rel", "gcc"]
+		}
+	]
+}
